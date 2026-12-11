@@ -3,24 +3,18 @@
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { useButtonClick } from "@/hooks/useButtonClick";
-import { cls } from "@/lib/utils";
+import { cls, getLinkTargetAndRel } from "@/lib/utils";
+import type { ButtonProps } from "@/components/ui/Button";
 
-interface ButtonSlideProps {
-  text: string;
-  variant?: "primary" | "secondary";
-  href?: string;
-  onClick?: () => void;
-  animate?: boolean;
-  animationDelay?: number;
-  className?: string;
-}
-
-const ButtonSlide = ({ text, variant = "primary", href = "#", onClick, animate = true, animationDelay = 0, className = "" }: ButtonSlideProps) => {
-  const handleClick = useButtonClick(href, onClick);
+const ButtonSlide = ({ text, variant = "primary", href = "#", onClick, animate = true, animationDelay = 0, className = "", target, rel }: ButtonProps) => {
+  const { finalTarget, finalRel } = getLinkTargetAndRel(text, href, target, rel);
+  const handleClick = useButtonClick(href, onClick, finalTarget);
 
   const button = (
     <a
       href={href}
+      target={finalTarget}
+      rel={finalRel}
       onClick={handleClick}
       className={cls("group relative flex items-center justify-center h-10 px-6 text-sm rounded cursor-pointer overflow-clip", variant === "primary" ? "primary-button text-primary-cta-text" : "secondary-button text-secondary-cta-text", className)}
     >

@@ -3,20 +3,12 @@
 import { useRef } from "react";
 import { motion, useMotionValue, useSpring } from "motion/react";
 import { useButtonClick } from "@/hooks/useButtonClick";
-import { cls } from "@/lib/utils";
+import { cls, getLinkTargetAndRel } from "@/lib/utils";
+import type { ButtonProps } from "@/components/ui/Button";
 
-interface ButtonMagneticProps {
-  text: string;
-  variant?: "primary" | "secondary";
-  href?: string;
-  onClick?: () => void;
-  animate?: boolean;
-  animationDelay?: number;
-  className?: string;
-}
-
-const ButtonMagnetic = ({ text, variant = "primary", href = "#", onClick, animate = true, animationDelay = 0, className = "" }: ButtonMagneticProps) => {
-  const handleClick = useButtonClick(href, onClick);
+const ButtonMagnetic = ({ text, variant = "primary", href = "#", onClick, animate = true, animationDelay = 0, className = "", target, rel }: ButtonProps) => {
+  const { finalTarget, finalRel } = getLinkTargetAndRel(text, href, target, rel);
+  const handleClick = useButtonClick(href, onClick, finalTarget);
   const ref = useRef<HTMLAnchorElement>(null);
 
   const x = useMotionValue(0);
@@ -42,6 +34,8 @@ const ButtonMagnetic = ({ text, variant = "primary", href = "#", onClick, animat
     <motion.a
       ref={ref}
       href={href}
+      target={finalTarget}
+      rel={finalRel}
       onClick={handleClick}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}

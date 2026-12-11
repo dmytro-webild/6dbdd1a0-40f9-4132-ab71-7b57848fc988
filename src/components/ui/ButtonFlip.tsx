@@ -1,22 +1,14 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "motion/react";
 import { useButtonClick } from "@/hooks/useButtonClick";
-import { cls } from "@/lib/utils";
-import { useState } from "react";
+import { cls, getLinkTargetAndRel } from "@/lib/utils";
+import type { ButtonProps } from "@/components/ui/Button";
 
-interface ButtonFlipProps {
-  text: string;
-  variant?: "primary" | "secondary";
-  href?: string;
-  onClick?: () => void;
-  animate?: boolean;
-  animationDelay?: number;
-  className?: string;
-}
-
-const ButtonFlip = ({ text, variant = "primary", href = "#", onClick, animate: shouldAnimate = true, animationDelay = 0, className = "" }: ButtonFlipProps) => {
-  const handleClick = useButtonClick(href, onClick);
+const ButtonFlip = ({ text, variant = "primary", href = "#", onClick, animate: shouldAnimate = true, animationDelay = 0, className = "", target, rel }: ButtonProps) => {
+  const { finalTarget, finalRel } = getLinkTargetAndRel(text, href, target, rel);
+  const handleClick = useButtonClick(href, onClick, finalTarget);
   const [isHovered, setIsHovered] = useState(false);
   const maxIndex = Math.max(text.length - 1, 1);
 
@@ -35,6 +27,8 @@ const ButtonFlip = ({ text, variant = "primary", href = "#", onClick, animate: s
   const button = (
     <a
       href={href}
+      target={finalTarget}
+      rel={finalRel}
       onClick={handleClick}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}

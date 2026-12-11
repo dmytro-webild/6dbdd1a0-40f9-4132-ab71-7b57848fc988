@@ -51,7 +51,7 @@ export default function Layout() {
           {
             title: "Contato",
             items: [
-              { label: "(11) 98055-1882", href: "tel:11980551882" },
+              { label: "(11) 98055-1882", href: "tel:+5511980551882" },
               { label: "WhatsApp Comercial", href: whatsappUrl },
               { label: "Rua João Cachoeira, 488 - Itaim Bibi, SP", href: "#contact" },
             ],

@@ -32,7 +32,7 @@ type ContactSplitFormProps = {
 };
 
 const whatsappUrl = "https://wa.me/5511980551882?text=Ol%C3%A1!%20Conheci%20a%20SM%20Suzana%20Marinho%20Est%C3%A9tica%20pelo%20site%20e%20gostaria%20de%20consultar%20os%20servi%C3%A7os%20e%20hor%C3%A1rios%20dispon%C3%ADveis.";
-const phoneCallUrl = "tel:11980551882";
+const phoneCallUrl = "tel:+5511980551882";
 const routesUrl = "https://www.google.com/maps/search/?api=1&query=Rua+Jo%C3%A3o+Cachoeira,+488,+Sala+505,+Itaim+Bibi,+S%C3%A3o+Paulo+-+SP,+04535-002";
 
 const ContactSplitForm = ({
