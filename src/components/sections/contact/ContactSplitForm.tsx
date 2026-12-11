@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MapPin, Phone, MessageCircle, Navigation, Clock, Building2, CheckCircle2 } from "lucide-react";
+import { MapPin, Phone, Clock, Building2, CheckCircle2 } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import TextAnimation from "@/components/ui/TextAnimation";
 import { sendContactEmail } from "@/lib/api/email";
@@ -31,9 +31,7 @@ type ContactSplitFormProps = {
   videoSrc?: string;
 };
 
-const whatsappUrl = "https://wa.me/5511980551882?text=Ol%C3%A1!%20Conheci%20a%20SM%20Suzana%20Marinho%20Est%C3%A9tica%20pelo%20site%20e%20gostaria%20de%20consultar%20os%20servi%C3%A7os%20e%20hor%C3%A1rios%20dispon%C3%ADveis.";
 const phoneCallUrl = "tel:+5511980551882";
-const routesUrl = "https://www.google.com/maps/search/?api=1&query=Rua+Jo%C3%A3o+Cachoeira,+488,+Sala+505,+Itaim+Bibi,+S%C3%A3o+Paulo+-+SP,+04535-002";
 
 const ContactSplitForm = ({
   tag,
@@ -164,19 +162,6 @@ const ContactSplitForm = ({
                 )}
               </div>
             </form>
-
-            <div className="pt-5 border-t border-foreground/15 flex flex-col gap-3">
-              <p className="text-sm font-medium opacity-70">Prefere agendamento rápido pelo WhatsApp?</p>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2.5 w-full py-3 px-4 rounded bg-[#25D366] text-white font-semibold text-sm hover:opacity-95 transition-opacity"
-              >
-                <MessageCircle className="size-5" />
-                Conversar no WhatsApp Comercial
-              </a>
-            </div>
           </div>
 
           <div className="flex flex-col gap-6">
@@ -218,31 +203,13 @@ const ContactSplitForm = ({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              <div className="pt-2">
                 <a
                   href={phoneCallUrl}
-                  className="flex items-center justify-center gap-2 py-2.5 px-3 rounded secondary-button text-secondary-cta-text text-sm font-medium hover:opacity-90 transition-opacity"
+                  className="flex items-center justify-center gap-2 py-2.5 px-4 rounded secondary-button text-secondary-cta-text text-sm font-medium hover:opacity-90 transition-opacity w-full"
                 >
                   <Phone className="size-4" />
-                  Ligar
-                </a>
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 py-2.5 px-3 rounded bg-[#25D366] text-white text-sm font-medium hover:opacity-95 transition-opacity"
-                >
-                  <MessageCircle className="size-4" />
-                  WhatsApp
-                </a>
-                <a
-                  href={routesUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 py-2.5 px-3 rounded secondary-button text-secondary-cta-text text-sm font-medium hover:opacity-90 transition-opacity"
-                >
-                  <Navigation className="size-4" />
-                  Rotas
+                  Ligar para a Clínica
                 </a>
               </div>
             </div>

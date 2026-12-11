@@ -9,9 +9,6 @@ import TeamOverlayCardsGrid from "@/components/sections/team/TeamOverlayCardsGri
 import FaqSimple from "@/components/sections/faq/FaqSimple";
 import ContactSplitForm from "@/components/sections/contact/ContactSplitForm";
 
-const whatsappUrl = "https://wa.me/5511980551882?text=Ol%C3%A1!%20Conheci%20a%20SM%20Suzana%20Marinho%20Est%C3%A9tica%20pelo%20site%20e%20gostaria%20de%20consultar%20os%20servi%C3%A7os%20e%20hor%C3%A1rios%20dispon%C3%ADveis.";
-const googleReviewsUrl = "https://www.google.com/maps/search/?api=1&query=Rua+Jo%C3%A3o+Cachoeira,+488,+Sala+505,+Itaim+Bibi,+S%C3%A3o+Paulo+-+SP,+04535-002";
-
 export default function HomePage() {
   return (
     <StyleProvider siteBackground="aurora" heroBackground="none" buttonVariant="arrow">
@@ -23,7 +20,7 @@ export default function HomePage() {
           tag="SM Suzana Marinho Estética · Itaim Bibi"
           title="Seu momento de cuidado, equilíbrio e bem-estar."
           description="Uma experiência de massoterapia e cuidado individualizado no coração do Itaim Bibi."
-          primaryButton={{ text: "Agendar meu horário", href: whatsappUrl }}
+          primaryButton={{ text: "Agendar meu horário", href: "#contact" }}
           secondaryButton={{ text: "Conhecer os serviços", href: "#services" }}
           imageSrc="https://img.b2bpic.net/free-photo/top-view-man-massaging-client_23-2148531269.jpg"
           avatarsSrc={[
@@ -48,7 +45,7 @@ export default function HomePage() {
           tag="Nossos Serviços"
           title="Massoterapia & Cuidado Corporal"
           description="Técnicas especializadas de massagem voltadas para o alívio de tensões, redução do estresse e bem-estar corporal."
-          primaryButton={{ text: "Agendar via WhatsApp", href: whatsappUrl }}
+          primaryButton={{ text: "Agendar Atendimento", href: "#contact" }}
           members={[
             {
               name: "Massagem Relaxante",
@@ -92,7 +89,7 @@ export default function HomePage() {
           description="A massoterapia individualizada proporciona alívio de tensões, renovação de energias e leveza para a sua rotina."
           beforeLabel="Antes"
           afterLabel="Após a Sessão"
-          primaryButton={{ text: "Consultar Horários Disponíveis", href: whatsappUrl }}
+          primaryButton={{ text: "Consultar Horários Disponíveis", href: "#contact" }}
           items={[
             {
               treatment: "Alívio de Tensões e Estresse",
@@ -128,7 +125,6 @@ export default function HomePage() {
           quote="Classificação 5,0 estrelas com base em 104 avaliações no Google. Nossos clientes destacam a excelência no atendimento, a atenção em cada detalhe e o ambiente acolhedor no Itaim Bibi."
           rating={5}
           author="Destaque de 104 Avaliações Reais no Google · SM Suzana Marinho Estética"
-          button={{ text: "Ver Avaliações Reais no Google", href: googleReviewsUrl }}
           avatars={[
             { name: "Cliente 1", imageSrc: "https://img.b2bpic.net/free-photo/closeup-portrait-charming-blond-girl-lovely-white-dress-with-beaming-smile-looking-camera-feeling-happy-cheerful-enjoying-sunny-romantic-spring-days-pink-background_1258-95548.jpg" },
             { name: "Cliente 2", imageSrc: "https://img.b2bpic.net/free-photo/joyful-business-woman-with-coffee-cup_23-2148095746.jpg" },
@@ -145,7 +141,7 @@ export default function HomePage() {
           tag="Sobre Nós"
           title="Cuidado em cada detalhe."
           description="Na SM Suzana Marinho Estética, o cuidado e o bem-estar estão no centro de cada atendimento. Um espaço dedicado à tranquilidade e à atenção individual, proporcionando momentos especiais de cuidado."
-          primaryButton={{ text: "Agendar Horário no WhatsApp", href: whatsappUrl }}
+          primaryButton={{ text: "Agendar Horário", href: "#contact" }}
           members={[
             {
               name: "Atendimento Individualizado",
@@ -172,11 +168,11 @@ export default function HomePage() {
           tag="FAQ"
           title="Perguntas Frequentes"
           description="Tudo o que você precisa saber antes da sua sessão na SM Suzana Marinho Estética."
-          primaryButton={{ text: "Dúvidas? Fale no WhatsApp", href: whatsappUrl }}
+          primaryButton={{ text: "Dúvidas? Fale Conosco", href: "#contact" }}
           items={[
             {
               question: "Como funciona o agendamento de horários?",
-              answer: "O agendamento é realizado de forma prática pelo nosso WhatsApp comercial. Basta clicar em 'Agendar meu horário' para escolher o dia e horário de sua preferência.",
+              answer: "O agendamento é realizado de forma prática através do nosso formulário de contato. Escolha o dia e horário de sua preferência.",
             },
             {
               question: "Qual a duração de cada sessão de massoterapia?",
@@ -192,7 +188,7 @@ export default function HomePage() {
             },
             {
               question: "Qual o horário de atendimento?",
-              answer: "O atendimento funciona com fechamento informado às 20h. Outros horários especiais podem ser confirmados diretamente via WhatsApp.",
+              answer: "O atendimento funciona com fechamento informado às 20h. Outros horários especiais podem ser confirmados diretamente no agendamento.",
             },
           ]}
         />
@@ -203,7 +199,7 @@ export default function HomePage() {
           textAnimation="fade-blur"
           tag="Contato & Localização"
           title="Agende Seu Momento de Cuidado"
-          description="Preencha suas informações para solicitar um horário ou fale diretamente conosco pelo WhatsApp comercial."
+          description="Preencha suas informações abaixo para solicitar um horário de atendimento."
           inputs={[
             { name: "name", type: "text", placeholder: "Seu Nome Completo", required: true },
             { name: "email", type: "email", placeholder: "Seu E-mail", required: true },
