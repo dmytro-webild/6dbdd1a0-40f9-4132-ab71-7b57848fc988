@@ -70,8 +70,8 @@ const TeamGlassCards = ({
               />
 
               <div className="absolute inset-x-6 bottom-6 xl:inset-x-7 xl:bottom-7 2xl:inset-x-8 2xl:bottom-8 flex flex-col text-background">
-                <span className="text-2xl font-semibold leading-snug truncate">{member.name}</span>
-                <span className="text-base leading-snug truncate">{member.role}</span>
+                <span className="text-2xl font-semibold leading-snug">{member.name}</span>
+                <span className="text-base leading-snug opacity-90">{member.role}</span>
               </div>
             </div>
           ))}

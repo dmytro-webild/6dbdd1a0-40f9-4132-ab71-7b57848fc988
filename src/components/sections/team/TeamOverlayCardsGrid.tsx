@@ -63,11 +63,9 @@ const TeamOverlayCardsGrid = ({
               <div className="relative w-full h-full rounded overflow-hidden">
                 <ImageOrVideo imageSrc={member.imageSrc} videoSrc={member.videoSrc} />
 
-                <div className="absolute inset-x-4 bottom-4 xl:inset-x-5 xl:bottom-5 2xl:inset-x-6 2xl:bottom-6 flex items-center justify-between gap-4 xl:gap-5 2xl:gap-6 p-4 xl:p-5 2xl:p-6 card backdrop-blur-sm rounded">
-                  <span className="text-xl font-semibold leading-snug truncate">{member.name}</span>
-                  <div className="px-3 py-2 text-sm primary-button text-primary-cta-text rounded">
-                    <p className="truncate">{member.role}</p>
-                  </div>
+                <div className="absolute inset-x-4 bottom-4 xl:inset-x-5 xl:bottom-5 2xl:inset-x-6 2xl:bottom-6 flex flex-col gap-1.5 p-4 xl:p-5 2xl:p-6 card backdrop-blur-sm rounded">
+                  <span className="text-xl font-semibold leading-snug">{member.name}</span>
+                  <p className="text-sm leading-snug text-foreground/80">{member.role}</p>
                 </div>
               </div>
             </div>
