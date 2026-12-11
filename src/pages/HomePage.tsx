@@ -25,11 +25,11 @@ export default function HomePage() {
           description="Uma experiência de massoterapia e cuidado individualizado no coração do Itaim Bibi."
           primaryButton={{ text: "Agendar meu horário", href: whatsappUrl }}
           secondaryButton={{ text: "Conhecer os serviços", href: "#services" }}
-          imageSrc="photo://relaxing massage session luxury spa therapy massage oil hands therapist"
+          imageSrc="https://img.b2bpic.net/free-photo/top-view-man-massaging-client_23-2148531269.jpg"
           avatarsSrc={[
-            "photo://relaxed smiling woman portrait client spa",
-            "photo://serene woman portrait wellness client",
-            "photo://happy customer woman spa review portrait",
+            "https://img.b2bpic.net/free-photo/young-asian-sexy-beautiful-woman-pink-bikini-sitting-swimming-pool-slim-tanned-skin-glamour-accessories-bracelets-relaxed-smiling-sensual-summer-vacation_285396-5860.jpg",
+            "https://img.b2bpic.net/free-photo/young-woman-relaxing-her-home-balcony_23-2149122062.jpg",
+            "https://img.b2bpic.net/free-photo/woman-looking-mirror-home-checking-her-face_1150-5180.jpg",
           ]}
           avatarsLabel="Destaque de 104 avaliações 5.0 ★ no Google"
           items={[
@@ -53,32 +53,32 @@ export default function HomePage() {
             {
               name: "Massagem Relaxante",
               role: "Alívio de tensões do dia a dia e relaxamento profundo do corpo e mente",
-              imageSrc: "photo://relaxing back massage therapy session spa candles ambiance",
+              imageSrc: "https://img.b2bpic.net/free-photo/young-naked-woman-relaxing-spa-salon_176420-7535.jpg",
             },
             {
               name: "Massagem Terapêutica",
               role: "Foco em pontos de dor e tensão muscular acumulada",
-              imageSrc: "photo://deep tissue therapeutic massage therapy hands on back",
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-therapist-massaging-back_23-2148882155.jpg",
             },
             {
               name: "Drenagem Linfática",
               role: "Estímulo da circulação e redução de retenção de líquidos e inchaço",
-              imageSrc: "photo://lymphatic drainage massage treatment gentle touch legs",
+              imageSrc: "https://img.b2bpic.net/free-photo/knee-massage-with-cream-deep-care-spa-touch_169016-69658.jpg",
             },
             {
               name: "Massagem Modeladora",
               role: "Manobras firmes e ritmadas para contorno e ativação da circulação",
-              imageSrc: "photo://body contouring massage session firm pressure treatment",
+              imageSrc: "https://img.b2bpic.net/free-photo/deep-thumb-massage-calf-spa-trigger-release_169016-69390.jpg",
             },
             {
               name: "Liberação Miofascial",
               role: "Alívio de nós de tensão e melhora da flexibilidade e mobilidade",
-              imageSrc: "photo://myofascial release massage physical therapist hands shoulders",
+              imageSrc: "https://img.b2bpic.net/free-photo/massage-woman-spa-salon_1385-266.jpg",
             },
             {
               name: "Reflexologia Podal",
               role: "Pressão em pontos estratégicos dos pés para bem-estar integrado",
-              imageSrc: "photo://foot reflexology spa massage treatment relaxed setting",
+              imageSrc: "https://img.b2bpic.net/free-photo/woman-receiving-foot-massage-service-from-masseuse-close-up-hand-foot-relax-foot-massage-therapy-service-concept_1150-13731.jpg",
             },
           ]}
         />
@@ -97,26 +97,26 @@ export default function HomePage() {
             {
               treatment: "Alívio de Tensões e Estresse",
               detail: "Redução do estresse diário e relaxamento muscular profundo.",
-              beforeSrc: "photo://tired stressed person holding neck tension portrait",
-              afterSrc: "photo://relaxed peaceful serene person enjoying spa calm",
+              beforeSrc: "https://img.b2bpic.net/free-photo/expressive-young-lady-posing-studio_176474-71909.jpg",
+              afterSrc: "https://img.b2bpic.net/free-photo/woman-relaxing-spa_23-2148000576.jpg",
             },
             {
               treatment: "Redução da Retenção de Líquidos",
               detail: "Estímulo da circulação linfática e sensação de desinchaço corporal.",
-              beforeSrc: "photo://tired legs feet discomfort spa wellness concept",
-              afterSrc: "photo://smooth light legs wellness spa massage treatment",
+              beforeSrc: "https://img.b2bpic.net/free-photo/woman-taking-care-her-nails_23-2149270572.jpg",
+              afterSrc: "https://img.b2bpic.net/free-photo/close-up-feet-young-woman-middle-reflexology-session-health-spa_662251-1943.jpg",
             },
             {
               treatment: "Recuperação de Mobilidade",
               detail: "Descompressão de nós de dor nas costas e ombros para maior conforto.",
-              beforeSrc: "photo://back stiffness posture tension concept",
-              afterSrc: "photo://healthy back posture relaxed shoulders wellness",
+              beforeSrc: "https://img.b2bpic.net/free-photo/front-view-woman-doing-stretching-exercise_23-2148303348.jpg",
+              afterSrc: "https://img.b2bpic.net/free-photo/woman-with-visible-abs-doing-fitness_23-2150165245.jpg",
             },
             {
               treatment: "Renovação de Energias",
               detail: "Ambiente tranquilo e toque terapêutico para restaurar o equilíbrio.",
-              beforeSrc: "photo://fatigue exhaustion face portrait",
-              afterSrc: "photo://glowing relaxed smiling face well being",
+              beforeSrc: "https://img.b2bpic.net/free-photo/young-handsome-man-grey-shirt-wants-sleep-making-sleep-gesture-holding-palms-together-leaning-head-palms_141793-55184.jpg",
+              afterSrc: "https://img.b2bpic.net/free-photo/portrait-beautiful-woman-beach_23-2148723420.jpg",
             },
           ]}
         />
@@ -130,11 +130,11 @@ export default function HomePage() {
           author="Destaque de 104 Avaliações Reais no Google · SM Suzana Marinho Estética"
           button={{ text: "Ver Avaliações Reais no Google", href: googleReviewsUrl }}
           avatars={[
-            { name: "Cliente 1", imageSrc: "photo://happy client woman portrait smiling spa" },
-            { name: "Cliente 2", imageSrc: "photo://satisfied customer woman serene portrait" },
-            { name: "Cliente 3", imageSrc: "photo://relaxed woman client review portrait" },
-            { name: "Cliente 4", imageSrc: "photo://smiling female client spa review" },
-            { name: "Cliente 5", imageSrc: "photo://well-rested woman portrait client review" },
+            { name: "Cliente 1", imageSrc: "https://img.b2bpic.net/free-photo/closeup-portrait-charming-blond-girl-lovely-white-dress-with-beaming-smile-looking-camera-feeling-happy-cheerful-enjoying-sunny-romantic-spring-days-pink-background_1258-95548.jpg" },
+            { name: "Cliente 2", imageSrc: "https://img.b2bpic.net/free-photo/joyful-business-woman-with-coffee-cup_23-2148095746.jpg" },
+            { name: "Cliente 3", imageSrc: "https://img.b2bpic.net/free-photo/portrait-attractive-casually-dressed-young-woman-with-wavy-hair-no-make-up-sitting-basket-armchair_343059-361.jpg" },
+            { name: "Cliente 4", imageSrc: "https://img.b2bpic.net/free-photo/woman-sitting-bed-after-shower-wearing-towels_273609-13224.jpg" },
+            { name: "Cliente 5", imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-smiley-woman-posing_23-2149213122.jpg" },
           ]}
         />
       </div>
@@ -150,17 +150,17 @@ export default function HomePage() {
             {
               name: "Atendimento Individualizado",
               role: "Atenção exclusiva e técnicas adaptadas às suas necessidades",
-              imageSrc: "photo://relaxing massage session therapist hands soothing light",
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-man-massage-session_23-2148824095.jpg",
             },
             {
               name: "Ambiente Sereno e Acolhedor",
               role: "Espaço tranquilo preparado para o seu descanso completo",
-              imageSrc: "photo://serene massage room spa candles towels warm ambient lighting",
+              imageSrc: "https://img.b2bpic.net/free-photo/spa-treatment-dark-wall_176420-8941.jpg",
             },
             {
               name: "Localização no Itaim Bibi",
               role: "Edifício Talent Office Center - Rua João Cachoeira, 488, Sala 505",
-              imageSrc: "photo://modern elegant office entrance lobby itaim bibi sao paulo",
+              imageSrc: "https://img.b2bpic.net/free-photo/living-room-with-white-couch-coffee-table_188544-18668.jpg",
             },
           ]}
         />
