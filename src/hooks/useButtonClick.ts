@@ -2,7 +2,7 @@ import React from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useLenis } from "lenis/react";
 
-export const useButtonClick = (href?: string, onClick?: () => void) => {
+export const useButtonClick = (href?: string, onClick?: () => void, target?: string) => {
   const navigate = useNavigate();
   const location = useLocation();
   const lenis = useLenis();
@@ -25,9 +25,7 @@ export const useButtonClick = (href?: string, onClick?: () => void) => {
       const isExternalLink = /^(https?:\/\/|www\.)/.test(href);
       const isEmailOrPhone = /^(mailto:|tel:)/.test(href);
 
-      if (isExternalLink) {
-        // preventDefault so an <a href="external"> doesn't ALSO navigate the
-        // current tab — the link opens only in a new tab.
+      if (isExternalLink || target === "_blank") {
         e?.preventDefault();
         window.open(
           href.startsWith("www.") ? `https://${href}` : href,

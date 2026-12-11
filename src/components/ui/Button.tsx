@@ -2,7 +2,7 @@
 
 import { motion } from "motion/react";
 import { useButtonClick } from "@/hooks/useButtonClick";
-import { cls } from "@/lib/utils";
+import { cls, getLinkTargetAndRel } from "@/lib/utils";
 import { useStyle } from "@/components/ui/useStyle";
 import ButtonArrow from "@/components/ui/ButtonArrow";
 import ButtonBounce from "@/components/ui/ButtonBounce";
@@ -16,7 +16,7 @@ import ButtonShift from "@/components/ui/ButtonShift";
 import ButtonSlide from "@/components/ui/ButtonSlide";
 import ButtonStagger from "@/components/ui/ButtonStagger";
 
-interface ButtonProps {
+export interface ButtonProps {
   text: string;
   variant?: "primary" | "secondary";
   href?: string;
@@ -24,14 +24,19 @@ interface ButtonProps {
   animate?: boolean;
   animationDelay?: number;
   className?: string;
+  target?: string;
+  rel?: string;
 }
 
-const DefaultButton = ({ text, variant = "primary", href = "#", onClick, animate = true, animationDelay = 0, className = "" }: ButtonProps) => {
-  const handleClick = useButtonClick(href, onClick);
+const DefaultButton = ({ text, variant = "primary", href = "#", onClick, animate = true, animationDelay = 0, className = "", target, rel }: ButtonProps) => {
+  const { finalTarget, finalRel } = getLinkTargetAndRel(text, href, target, rel);
+  const handleClick = useButtonClick(href, onClick, finalTarget);
 
   const button = (
     <a
       href={href}
+      target={finalTarget}
+      rel={finalRel}
       onClick={handleClick}
       className={cls("flex items-center justify-center h-10 px-6 text-sm rounded cursor-pointer", variant === "primary" ? "primary-button text-primary-cta-text" : "secondary-button text-secondary-cta-text", className)}
     >

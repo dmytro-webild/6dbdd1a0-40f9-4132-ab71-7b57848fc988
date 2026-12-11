@@ -3,24 +3,18 @@
 import { motion } from "motion/react";
 import { ArrowDownRight } from "lucide-react";
 import { useButtonClick } from "@/hooks/useButtonClick";
-import { cls } from "@/lib/utils";
+import { cls, getLinkTargetAndRel } from "@/lib/utils";
+import type { ButtonProps } from "@/components/ui/Button";
 
-interface ButtonBubbleProps {
-  text: string;
-  variant?: "primary" | "secondary";
-  href?: string;
-  onClick?: () => void;
-  animate?: boolean;
-  animationDelay?: number;
-  className?: string;
-}
-
-const ButtonBubble = ({ text, variant = "primary", href = "#", onClick, animate = true, animationDelay = 0, className = "" }: ButtonBubbleProps) => {
-  const handleClick = useButtonClick(href, onClick);
+const ButtonBubble = ({ text, variant = "primary", href = "#", onClick, animate = true, animationDelay = 0, className = "", target, rel }: ButtonProps) => {
+  const { finalTarget, finalRel } = getLinkTargetAndRel(text, href, target, rel);
+  const handleClick = useButtonClick(href, onClick, finalTarget);
 
   const button = (
     <a
       href={href}
+      target={finalTarget}
+      rel={finalRel}
       onClick={handleClick}
       className={cls("group relative flex items-center min-w-0 max-w-full text-sm rounded cursor-pointer", className)}
     >

@@ -12,12 +12,29 @@ type FooterColumn = {
 };
 
 const FooterLinkItem = ({ label, href, onClick }: FooterLink) => {
-  const handleClick = useButtonClick(href, onClick);
+  const isExternal = href ? /^(https?:\/\/|www\.|wa\.me)/.test(href) || /whatsapp|agendar/i.test(label) : false;
+  const finalTarget = isExternal ? "_blank" : undefined;
+  const finalRel = isExternal ? "noopener noreferrer" : undefined;
+  const handleClick = useButtonClick(href, onClick, finalTarget);
+
+  if (href) {
+    return (
+      <a
+        href={href}
+        target={finalTarget}
+        rel={finalRel}
+        onClick={handleClick}
+        className="text-base hover:opacity-75 transition-opacity cursor-pointer text-left"
+      >
+        {label}
+      </a>
+    );
+  }
 
   return (
     <button
       onClick={handleClick}
-      className="text-base hover:opacity-75 transition-opacity cursor-pointer"
+      className="text-base hover:opacity-75 transition-opacity cursor-pointer text-left"
     >
       {label}
     </button>
@@ -25,7 +42,24 @@ const FooterLinkItem = ({ label, href, onClick }: FooterLink) => {
 };
 
 const FooterBottomLink = ({ label, href, onClick }: FooterLink) => {
-  const handleClick = useButtonClick(href, onClick);
+  const isExternal = href ? /^(https?:\/\/|www\.|wa\.me)/.test(href) || /whatsapp|agendar/i.test(label) : false;
+  const finalTarget = isExternal ? "_blank" : undefined;
+  const finalRel = isExternal ? "noopener noreferrer" : undefined;
+  const handleClick = useButtonClick(href, onClick, finalTarget);
+
+  if (href) {
+    return (
+      <a
+        href={href}
+        target={finalTarget}
+        rel={finalRel}
+        onClick={handleClick}
+        className="text-sm opacity-50 hover:opacity-75 transition-opacity cursor-pointer"
+      >
+        {label}
+      </a>
+    );
+  }
 
   return (
     <button

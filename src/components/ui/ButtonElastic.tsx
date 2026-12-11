@@ -2,20 +2,12 @@
 
 import { motion, useSpring, useTransform } from "motion/react";
 import { useButtonClick } from "@/hooks/useButtonClick";
-import { cls } from "@/lib/utils";
+import { cls, getLinkTargetAndRel } from "@/lib/utils";
+import type { ButtonProps } from "@/components/ui/Button";
 
-interface ButtonElasticProps {
-  text: string;
-  variant?: "primary" | "secondary";
-  href?: string;
-  onClick?: () => void;
-  animate?: boolean;
-  animationDelay?: number;
-  className?: string;
-}
-
-const ButtonElastic = ({ text, variant = "primary", href = "#", onClick, animate = true, animationDelay = 0, className = "" }: ButtonElasticProps) => {
-  const handleClick = useButtonClick(href, onClick);
+const ButtonElastic = ({ text, variant = "primary", href = "#", onClick, animate = true, animationDelay = 0, className = "", target, rel }: ButtonProps) => {
+  const { finalTarget, finalRel } = getLinkTargetAndRel(text, href, target, rel);
+  const handleClick = useButtonClick(href, onClick, finalTarget);
 
   const scale = useSpring(1, { stiffness: 300, damping: 10 });
   const scaleX = useTransform(scale, [1, 1.08], [1, 1.08]);
@@ -30,6 +22,8 @@ const ButtonElastic = ({ text, variant = "primary", href = "#", onClick, animate
   const button = (
     <motion.a
       href={href}
+      target={finalTarget}
+      rel={finalRel}
       onClick={handleClick}
       onMouseEnter={handleMouseEnter}
       style={{ scaleX, scaleY }}
