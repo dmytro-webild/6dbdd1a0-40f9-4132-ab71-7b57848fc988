@@ -19,8 +19,6 @@ interface FeaturesResultsComparisonProps {
   secondaryButton?: { text: string; href: string };
   items: ResultItem[];
   textAnimation: "slide-up" | "fade-blur" | "fade";
-  beforeLabel?: string;
-  afterLabel?: string;
 }
 
 const ImageLabel = ({ text, side }: { text: string; side: "left" | "right" }) => (
@@ -42,8 +40,6 @@ const FeaturesResultsComparison = ({
   secondaryButton,
   items,
   textAnimation,
-  beforeLabel = "Antes",
-  afterLabel = "Depois",
 }: FeaturesResultsComparisonProps) => {
   const duplicated = [...items, ...items, ...items, ...items];
 
@@ -87,12 +83,12 @@ const FeaturesResultsComparison = ({
                   <div className="relative flex w-full aspect-3/2">
                     <div className="relative overflow-hidden w-1/2 rounded-l-lg rounded-r-none">
                       <ImageOrVideo imageSrc={item.beforeSrc} className="absolute inset-0 object-cover w-full h-full rounded-l rounded-r-none" />
-                      <ImageLabel text={beforeLabel} side="left" />
+                      <ImageLabel text="Before" side="left" />
                     </div>
                     <div className="absolute z-10 left-1/2 top-0 bottom-0 w-0.5 bg-background -translate-x-1/2" />
                     <div className="relative overflow-hidden w-1/2 rounded-r-lg rounded-l-none">
                       <ImageOrVideo imageSrc={item.afterSrc} className="absolute inset-0 object-cover w-full h-full rounded-r rounded-l-none" />
-                      <ImageLabel text={afterLabel} side="right" />
+                      <ImageLabel text="After" side="right" />
                     </div>
                   </div>
                   <div className="flex flex-col gap-1 p-3 xl:p-3.5 2xl:p-4">

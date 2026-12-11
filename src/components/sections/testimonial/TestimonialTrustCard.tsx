@@ -2,21 +2,11 @@ import { Star } from "lucide-react";
 import TextAnimation from "@/components/ui/TextAnimation";
 import ImageOrVideo from "@/components/ui/ImageOrVideo";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-import Button from "@/components/ui/Button";
 import { cls } from "@/lib/utils";
 
 type Avatar = {
   name: string;
 } & ({ imageSrc: string; videoSrc?: never } | { videoSrc: string; imageSrc?: never });
-
-type TestimonialTrustCardProps = {
-  quote: string;
-  rating: number;
-  author: string;
-  avatars: Avatar[];
-  textAnimation: "slide-up" | "fade-blur" | "fade";
-  button?: { text: string; href: string };
-};
 
 const TestimonialTrustCard = ({
   quote,
@@ -24,8 +14,13 @@ const TestimonialTrustCard = ({
   author,
   avatars,
   textAnimation,
-  button,
-}: TestimonialTrustCardProps) => {
+}: {
+  quote: string;
+  rating: number;
+  author: string;
+  avatars: Avatar[];
+  textAnimation: "slide-up" | "fade-blur" | "fade";
+}) => {
   const visibleAvatars = avatars.slice(0, 6);
   const remainingCount = avatars.length - visibleAvatars.length;
 
@@ -73,12 +68,6 @@ const TestimonialTrustCard = ({
             </div>
           )}
         </ScrollReveal>
-
-        {button && (
-          <ScrollReveal variant="slide-up" delay={0.3} className="mt-2">
-            <Button text={button.text} href={button.href} variant="primary" />
-          </ScrollReveal>
-        )}
       </div>
     </section>
   );
