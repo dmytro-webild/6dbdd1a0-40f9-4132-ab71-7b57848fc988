@@ -12,7 +12,7 @@ type FooterColumn = {
 };
 
 const FooterLinkItem = ({ label, href, onClick }: FooterLink) => {
-  const isExternal = href ? /^(https?:\/\/|www\.|wa\.me)/.test(href) || /whatsapp|agendar/i.test(label) : false;
+  const isExternal = href ? /^(https?:\/\/|www\.|wa\.me)/.test(href) : false;
   const finalTarget = isExternal ? "_blank" : undefined;
   const finalRel = isExternal ? "noopener noreferrer" : undefined;
   const handleClick = useButtonClick(href, onClick, finalTarget);
@@ -42,7 +42,7 @@ const FooterLinkItem = ({ label, href, onClick }: FooterLink) => {
 };
 
 const FooterBottomLink = ({ label, href, onClick }: FooterLink) => {
-  const isExternal = href ? /^(https?:\/\/|www\.|wa\.me)/.test(href) || /whatsapp|agendar/i.test(label) : false;
+  const isExternal = href ? /^(https?:\/\/|www\.|wa\.me)/.test(href) : false;
   const finalTarget = isExternal ? "_blank" : undefined;
   const finalRel = isExternal ? "noopener noreferrer" : undefined;
   const handleClick = useButtonClick(href, onClick, finalTarget);
