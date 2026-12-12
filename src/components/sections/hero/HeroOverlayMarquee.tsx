@@ -44,6 +44,11 @@ const HeroOverlayMarquee = ({
       />
 
       <div
+        className="absolute inset-0 z-[2] bg-gradient-to-r from-black/85 via-black/55 to-transparent pointer-events-none"
+        aria-hidden="true"
+      />
+
+      <div
         className="absolute z-10 left-0 top-0 w-[150vw] h-[150vw] -translate-x-1/2 -translate-y-1/2 backdrop-blur mask-[radial-gradient(circle,black_20%,transparent_70%)]"
         aria-hidden="true"
       />

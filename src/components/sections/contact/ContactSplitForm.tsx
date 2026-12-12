@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MapPin, Phone, Clock, Building2, CheckCircle2 } from "lucide-react";
+import { MapPin, Phone, Clock, Building2, CheckCircle2, MessageCircle } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import TextAnimation from "@/components/ui/TextAnimation";
 import { sendContactEmail } from "@/lib/api/email";
@@ -31,6 +31,7 @@ type ContactSplitFormProps = {
   videoSrc?: string;
 };
 
+const whatsappUrl = "https://wa.me/5511980551882?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20SM%20Suzana%20Marinho%20Est%C3%A9tica.";
 const phoneCallUrl = "tel:+5511980551882";
 
 const ContactSplitForm = ({
@@ -108,15 +109,34 @@ const ContactSplitForm = ({
 
         <ScrollReveal variant="slide-up" className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
           <div className="p-6 md:p-8 card rounded flex flex-col justify-between gap-6">
-            <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+            <div className="flex flex-col gap-5">
               <div className="flex flex-col gap-1">
-                <h3 className="text-2xl font-semibold leading-snug">Solicitar Agendamento</h3>
+                <h3 className="text-2xl font-semibold leading-snug">Agendamento Rápido</h3>
                 <p className="text-base opacity-80 leading-snug">
-                  Preencha o formulário abaixo e entraremos em contato rapidamente.
+                  Escolha agendar diretamente pelo WhatsApp ou nos envie uma mensagem.
                 </p>
               </div>
 
-              <div className="flex flex-col gap-3.5 mt-2">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2.5 py-3.5 px-6 rounded bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold text-base shadow transition-transform active:scale-[0.99] w-full"
+              >
+                <MessageCircle className="size-5 fill-white" />
+                Agendar direto pelo WhatsApp
+              </a>
+
+              <div className="relative flex items-center justify-center my-1">
+                <div className="absolute inset-0 flex items-center">
+                  <div className="w-full border-t border-foreground/15" />
+                </div>
+                <span className="relative px-3 bg-background text-xs font-medium uppercase tracking-wider text-foreground/60">
+                  Ou preencha abaixo
+                </span>
+              </div>
+
+              <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
                 {inputs.map((input) => (
                   <input
                     key={input.name}
@@ -136,7 +156,7 @@ const ContactSplitForm = ({
                     value={formData[textarea.name] || ""}
                     onChange={(e) => setFormData({ ...formData, [textarea.name]: e.target.value })}
                     required={textarea.required}
-                    rows={textarea.rows || 4}
+                    rows={textarea.rows || 3}
                     aria-label={textarea.placeholder}
                     className="w-full px-4 py-3 text-base bg-transparent border border-foreground/15 rounded card placeholder:text-foreground/50 focus:border-accent focus:outline-none resize-none transition-colors"
                   />
@@ -151,17 +171,28 @@ const ContactSplitForm = ({
                 </button>
 
                 {isSuccess && (
-                  <div className="flex items-center justify-center gap-2 p-3 rounded card bg-emerald-500/10 text-emerald-600 text-sm font-medium">
-                    <CheckCircle2 className="size-4 shrink-0" />
-                    Solicitação enviada com sucesso! Entraremos em contato em breve.
+                  <div className="flex flex-col items-center justify-center gap-3 p-4 rounded card bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-sm font-medium text-center">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 className="size-5 shrink-0 text-emerald-600" />
+                      <span>Solicitação enviada com sucesso!</span>
+                    </div>
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-[#25D366] text-white rounded font-semibold text-xs hover:bg-[#20bd5a] transition-colors"
+                    >
+                      <MessageCircle className="size-4 fill-white" />
+                      Confirmar horário no WhatsApp agora
+                    </a>
                   </div>
                 )}
 
                 {error && (
                   <p className="text-sm text-red-500 text-center font-medium">{error}</p>
                 )}
-              </div>
-            </form>
+              </form>
+            </div>
           </div>
 
           <div className="flex flex-col gap-6">
