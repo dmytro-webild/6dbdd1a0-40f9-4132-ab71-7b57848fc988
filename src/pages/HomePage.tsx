@@ -106,13 +106,13 @@ export default function HomePage() {
             {
               title: "Ambiente Sereno e Acolhedor",
               detail: "Espaço preparado com climatização, iluminação suave e aroma relaxante para o seu descanso completo.",
-              imageSrc: "https://img.b2bpic.net/free-photo/woman-relaxing-spa_23-2148000576.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/young-woman-relaxing-while-beautician-wrapping-towel-woman-s-head-spa_23-2147939880.jpg",
               tag: "Ambiente Spa",
             },
             {
               title: "Atendimento Exclusivo e Individualizado",
               detail: "Cada sessão é adaptada com atenção aos seus pontos específicos de tensão e ao seu momento de vida.",
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-feet-young-woman-middle-reflexology-session-health-spa_662251-1943.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/serene-spa-interior-meditation-space_23-2151935116.jpg",
               tag: "Cuidado Pessoal",
             },
             {
@@ -124,7 +124,7 @@ export default function HomePage() {
             {
               title: "Renovação e Equilíbrio Diário",
               detail: "Desconecte-se da rotina acelerada e recarregue suas energias com uma massoterapia acolhedora.",
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-beautiful-woman-beach_23-2148723420.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/two-beds-with-sea-view_1137-126.jpg",
               tag: "Bem-Estar",
             },
           ]}
