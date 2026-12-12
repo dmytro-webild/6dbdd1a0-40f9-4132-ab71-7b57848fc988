@@ -47,7 +47,7 @@ const servicesList = [
   {
     name: "Reflexologia Podal",
     role: "Estímulo em pontos estratégicos dos pés para relaxamento integrado",
-    imageSrc: "https://img.b2bpic.net/free-photo/woman-receiving-foot-massage-service-from-masseuse-close-up-hand-foot-relax-foot-massage-therapy-service-concept_1150-13731.jpg",
+    imageSrc: "https://img.b2bpic.net/free-photo/woman-receiving-foot-massage-service-from-masseuse-close-up-hand-foot-relax-foot-massage-therapy-service-concept_1150-13731.jpg?_wi=1",
     hidden: true,
   },
 ];
@@ -118,7 +118,7 @@ export default function HomePage() {
             {
               title: "Alívio de Tensões e Estresse Acumulado",
               detail: "Técnicas manuais direcionadas para relaxar a musculatura, descompressão e sensação imediata de leveza.",
-              imageSrc: "https://img.b2bpic.net/free-photo/woman-receiving-foot-massage-service-from-masseuse-close-up-hand-foot-relax-foot-massage-therapy-service-concept_1150-13731.jpg",
+              imageSrc: "https://img.b2bpic.net/free-photo/woman-receiving-foot-massage-service-from-masseuse-close-up-hand-foot-relax-foot-massage-therapy-service-concept_1150-13731.jpg?_wi=2",
               tag: "Massoterapia",
             },
             {
