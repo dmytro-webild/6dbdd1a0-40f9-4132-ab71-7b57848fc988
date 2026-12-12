@@ -160,7 +160,7 @@ export default function HomePage() {
             {
               name: "Ambiente Sereno e Acolhedor",
               role: "Espaço tranquilo preparado para o seu descanso completo",
-              imageSrc: "https://img.b2bpic.net/free-photo/spa-treatment-dark-wall_176420-8941.jpg",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3NKinWfdFQ3o4wxf6d2dpJBJEvR/uploaded-1797038168928-o051u1rm.jpg",
             },
             {
               name: "Localização no Itaim Bibi",
