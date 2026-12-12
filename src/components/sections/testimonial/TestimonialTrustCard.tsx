@@ -1,9 +1,7 @@
-import { Star } from "lucide-react";
-import TextAnimation from "@/components/ui/TextAnimation";
-import ImageOrVideo from "@/components/ui/ImageOrVideo";
-import ScrollReveal from "@/components/ui/ScrollReveal";
+import { Star, ShieldCheck } from "lucide-react";
 import Button from "@/components/ui/Button";
-import { cls } from "@/lib/utils";
+import TextAnimation from "@/components/ui/TextAnimation";
+import ScrollReveal from "@/components/ui/ScrollReveal";
 
 type Avatar = {
   name: string;
@@ -11,74 +9,69 @@ type Avatar = {
 
 type TestimonialTrustCardProps = {
   quote: string;
-  rating: number;
+  rating?: number;
   author: string;
-  avatars: Avatar[];
+  avatars?: Avatar[];
   textAnimation: "slide-up" | "fade-blur" | "fade";
   button?: { text: string; href: string };
 };
 
 const TestimonialTrustCard = ({
   quote,
-  rating,
+  rating = 5,
   author,
-  avatars,
   textAnimation,
   button,
 }: TestimonialTrustCardProps) => {
-  const visibleAvatars = avatars.slice(0, 6);
-  const remainingCount = avatars.length - visibleAvatars.length;
+  const googleReviewsUrl = "https://www.google.com/maps/search/?api=1&query=SM+Suzana+Marinho+Est%C3%A9tica+Rua+Jo%C3%A3o+Cachoeira+488+Itaim+Bibi";
 
   return (
     <section aria-label="Testimonials section" className="py-20">
-      <div className="flex flex-col items-center gap-5 w-content-width mx-auto">
-        <ScrollReveal variant="slide-up" className="flex gap-1.5">
-          {Array.from({ length: 5 }).map((_, index) => (
-            <Star
-              key={index}
-              className={cls("size-6 text-accent", index < rating ? "fill-accent" : "fill-transparent")}
-              strokeWidth={1.5}
-            />
-          ))}
+      <div className="flex flex-col items-center gap-6 w-content-width mx-auto">
+        <ScrollReveal variant="slide-up" className="flex items-center gap-2 px-3 py-1 card rounded w-fit">
+          <ShieldCheck className="size-4 text-accent" />
+          <span className="text-sm font-medium">
+            104 Avaliações no Google (5.0 ★)
+          </span>
+        </ScrollReveal>
+
+        <ScrollReveal variant="slide-up" delay={0.1} className="flex flex-col items-center gap-2">
+          <div className="flex items-center gap-1.5">
+            {Array.from({ length: 5 }).map((_, index) => (
+              <Star
+                key={index}
+                className={`size-6 ${index < rating ? "text-amber-400 fill-amber-400" : "text-foreground/30"}`}
+                strokeWidth={1.5}
+              />
+            ))}
+          </div>
+          <span className="text-3xl font-bold tracking-tight">5,0 / 5,0</span>
+          <span className="text-sm md:text-base font-medium text-foreground/80">
+            Com base em <strong className="font-semibold text-foreground">104 avaliações reais</strong> no Google
+          </span>
         </ScrollReveal>
 
         <TextAnimation
           text={quote}
           variant={textAnimation}
-          gradientText={false}
+          gradientText={true}
           tag="p"
-          className="md:max-w-8/10 text-5xl 2xl:text-6xl leading-[1.15] font-semibold text-center text-balance"
+          className="md:max-w-8/10 text-3xl md:text-5xl leading-[1.2] font-semibold text-center text-balance"
         />
 
-        <ScrollReveal variant="slide-up" delay={0.1} className="md:max-w-7/10 text-lg md:text-xl leading-snug text-center text-balance">
+        <ScrollReveal variant="slide-up" delay={0.2} className="md:max-w-7/10 text-base md:text-lg leading-relaxed text-center text-balance text-foreground/85">
           <p>{author}</p>
         </ScrollReveal>
 
-        <ScrollReveal variant="slide-up" delay={0.2} className="flex items-center justify-center mt-1">
-          {visibleAvatars.map((avatar, index) => (
-            <div
-              key={avatar.name}
-              className={cls("relative size-12 md:size-16 overflow-hidden rounded-full border-2 border-background", index > 0 && "-ml-5")}
-              style={{ zIndex: visibleAvatars.length - index }}
-            >
-              <ImageOrVideo imageSrc={avatar.imageSrc} videoSrc={avatar.videoSrc} />
-            </div>
-          ))}
-          {remainingCount > 0 && (
-            <div
-              className="flex items-center justify-center size-12 md:size-16 -ml-5 rounded-full border-2 border-background card"
-              style={{ zIndex: 0 }}
-            >
-              <span className="text-sm md:text-base font-semibold">+{remainingCount}</span>
-            </div>
-          )}
+        <ScrollReveal variant="slide-up" delay={0.3} className="mt-2">
+          <Button
+            text={button?.text || "Consultar avaliações no Google"}
+            href={button?.href || googleReviewsUrl}
+            variant="primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          />
         </ScrollReveal>
-
-        {button && (
-          <ScrollReveal variant="slide-up" delay={0.3} className="mt-2">
-            <Button text={button.text} href={button.href} variant="primary" />
-          </ScrollReveal>
-        )}
       </div>
     </section>
   );
