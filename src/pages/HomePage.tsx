@@ -121,12 +121,6 @@ export default function HomePage() {
               imageSrc: "https://img.b2bpic.net/free-photo/woman-receiving-foot-massage-service-from-masseuse-close-up-hand-foot-relax-foot-massage-therapy-service-concept_1150-13731.jpg?_wi=2",
               tag: "Massoterapia",
             },
-            {
-              title: "Renovação e Equilíbrio Diário",
-              detail: "Desconecte-se da rotina acelerada e recarregue suas energias com uma massoterapia acolhedora.",
-              imageSrc: "https://img.b2bpic.net/free-photo/two-beds-with-sea-view_1137-126.jpg",
-              tag: "Bem-Estar",
-            },
           ]}
         />
       </div>
